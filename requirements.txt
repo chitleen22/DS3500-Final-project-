@@ -1,1 +1,7 @@
 pandas
+fastapi
+uvicorn[standard]
+requests
+streamlit
+pytest
+httpx2
