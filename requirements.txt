@@ -1,1 +1,10 @@
 pandas
+fastapi
+uvicorn
+streamlit
+requests
+pytest
+httpx
+
+
+
