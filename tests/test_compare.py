@@ -2,7 +2,6 @@ from src.api import app, get_storage
 from src import MovieStorage
 from fastapi.testclient import TestClient
 import pytest
-
 """Run from the repo root: python -m pytest"""
 
 
