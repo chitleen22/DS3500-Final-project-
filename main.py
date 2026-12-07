@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
 from src import MovieStorage
+from src.match_routes import router as match_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -24,6 +25,9 @@ class MovieResponse(BaseModel):
 app = FastAPI(title="Movie Night Finder API")
 storage = MovieStorage()
 
+# D: two-viewer match (/match/genres, /match)
+app.include_router(match_router)
+
 
 @app.get("/genres", response_model=list[str])
 def get_genres():
@@ -32,6 +36,7 @@ def get_genres():
     return genres
 
 
+# B: hidden gems
 @app.get("/hidden-gems", response_model=list[MovieResponse])
 def get_hidden_gems(
     min_rating: float = Query(default=4.0, ge=0.5, le=5.0),
