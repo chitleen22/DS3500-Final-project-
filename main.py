@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
 from src import MovieStorage
+from src.api import app as compare_app
 from src.match_routes import router as match_router
 
 logging.basicConfig(
@@ -27,6 +28,9 @@ storage = MovieStorage()
 
 # D: two-viewer match (/match/genres, /match)
 app.include_router(match_router)
+
+# C: compare movies (/movies, /movies/compare)
+app.include_router(compare_app.router)
 
 
 @app.get("/genres", response_model=list[str])

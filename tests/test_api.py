@@ -30,3 +30,9 @@ def test_hidden_gems_reversed_range_returns_400(main_client):
 def test_hidden_gems_invalid_limit_returns_422(main_client):
     response = main_client.get("/hidden-gems", params={"limit": 0})
     assert response.status_code == 422
+
+
+def test_main_app_serves_every_feature():
+    import main
+    paths = set(main.app.openapi()["paths"])
+    assert {"/hidden-gems", "/match", "/movies", "/movies/compare"} <= paths
