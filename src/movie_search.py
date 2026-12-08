@@ -1,8 +1,10 @@
 from .storage import MovieStorage
 
-storage = MovieStorage()
 
-def search_movies(genre=None, year_min=None, year_max=None, min_rating=0.5, min_ratings=50, limit=10):
+def search_movies(genre=None, year_min=None, year_max=None,
+                  min_rating=0.5, min_ratings=50, limit=10, storage=None):
+    if storage is None:
+        storage = MovieStorage()
     sql = [
         "SELECT m.movie_id, m.title, m.year, m.num_ratings, m.avg_rating",
         "FROM movies m",
@@ -22,10 +24,8 @@ def search_movies(genre=None, year_min=None, year_max=None, min_rating=0.5, min_
             "WHERE g.movie_id = m.movie_id AND g.genre = ?)"
         )
         params.append(genre)
-    
-    sql.append("ORDER BY m.avg_rating DESC,m.num_ratings DESC LIMIT ?")
+
+    sql.append("ORDER BY m.avg_rating DESC, m.num_ratings DESC, m.movie_id ASC LIMIT ?")
     params.append(limit)
 
     return storage.run_query(" ".join(sql), tuple(params))
-
- 

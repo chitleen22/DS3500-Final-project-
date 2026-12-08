@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from src import MovieStorage
 from src.api import app as compare_app
 from src.match_routes import router as match_router
+from src.search_routes import router as search_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -31,6 +32,9 @@ app.include_router(match_router)
 
 # C: compare movies (/movies, /movies/compare)
 app.include_router(compare_app.router)
+
+# A: filter + shortlist (/search, /search/genres)
+app.include_router(search_router)
 
 
 @app.get("/genres", response_model=list[str])
