@@ -5,6 +5,8 @@
 
 import streamlit as st
 
+from sections.hidden_gems import show_hidden_gems
+from src.match_ui import render_two_viewer_match
 from ui import compare
 
 st.set_page_config(page_title="Movie Explorer", page_icon="🎬", layout="wide")
@@ -22,9 +24,9 @@ def coming_soon(name):
 
 TABS = {
     "Filter & shortlist": coming_soon("Filter & shortlist"),   # A
-    "Hidden gems": coming_soon("Hidden gems"),                 # B
+    "Hidden gems": show_hidden_gems,                 # B
     "Compare movies": compare.render,                          # C
-    "Two-viewer match": coming_soon("Two-viewer match"),       # D
+    "Two-viewer match": render_two_viewer_match,       # D
 }
 
 for tab, render in zip(st.tabs(list(TABS)), TABS.values()):
