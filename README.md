@@ -1,8 +1,7 @@
 # DS3500 Movie Night
 
 A MovieLens exploration app using SQLite, FastAPI, and Streamlit.
-This branch adds Jaesung Kim's **D: Two-viewer match** feature on top of the
-existing database setup. It can run independently while the other features
+It can run independently while the other features
 and the shared app layout are being developed.
 
 ## Contributions
