@@ -12,7 +12,7 @@ and the shared app layout are being developed.
 | A | Movie filters, shortlist, API response caching | Not included in this change |
 | B | SQLite storage and data loading; hidden gems | Existing database setup reused; hidden gems not included |
 | C | Movie comparison and shared Streamlit layout | Movie comparison implemented; shared layout in progress |
-| D — Jaesung Kim | Two-viewer match API, Streamlit component, tests, documentation | Implemented here; teammate PR review pending |
+| D | Two-viewer match API, Streamlit component, tests, documentation | Implemented here; teammate PR review pending |
 
 Full team integration and demo testing on the presentation computer remain
 separate tasks. Team-wide caching is assigned to A; this feature currently
