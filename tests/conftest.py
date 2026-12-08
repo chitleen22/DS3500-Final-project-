@@ -1,10 +1,39 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from match_api import app
-from src.storage import MovieStorage
+import main
+from match_api import app as match_api_app
+from src import MovieStorage
 
 
+# ---------- Hidden gems (Keanu) ----------
+# (movie_id, title, year, num_ratings, avg_rating)
+SAMPLE_MOVIES = [
+    (1, "Popular Hit", 2010, 300, 4.5),
+    (2, "Hidden Gem A", 2015, 20, 4.6),
+    (3, "Hidden Gem B", 2001, 12, 4.2),
+    (4, "Low Rated", 2005, 25, 3.1),
+    (5, "Too Few Ratings", 2019, 3, 5.0),
+]
+SAMPLE_GENRES = [(1, "Action"), (1, "Comedy"), (2, "Drama"), (3, "Comedy"), (4, "Horror"), (5, "Comedy")]
+
+
+@pytest.fixture
+def storage(tmp_path):
+    storage = MovieStorage(tmp_path / "movielens.db")
+    storage.save_movies(SAMPLE_MOVIES)
+    storage.save_genres(SAMPLE_GENRES)
+    return storage
+
+
+@pytest.fixture
+def main_client(storage, monkeypatch):
+    monkeypatch.setattr(main, "storage", storage)
+    with TestClient(main.app) as test_client:
+        yield test_client
+
+
+# ---------- Two-viewer match (Jaesung) ----------
 @pytest.fixture
 def movie_storage(tmp_path, monkeypatch):
     db_path = tmp_path / "movies.db"
@@ -31,5 +60,5 @@ def movie_storage(tmp_path, monkeypatch):
 
 @pytest.fixture
 def client(movie_storage):
-    with TestClient(app) as test_client:
+    with TestClient(match_api_app) as test_client:
         yield test_client
