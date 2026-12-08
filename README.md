@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# DS3500-Final-project-
 
-#part C Compare movies
-In this section pick  2 to 5 movies and see their average rating, number of ratings and genres side by side, plus a bar chart of their average ratings in the order you picked them. The `GET /movies/compare?ids=1&ids=2` returns each movie's title, year, rating stats and genres in the order you picked them. It joins `movies` with `movie_genres` and returns a 400 if you pick fewer than 2 or more than 5 movies, and a 404 if an id doesn't exist. `GET /movies` returns every title for the picker. The Compare movies tab in `app.py`, built in `ui/compare.py`. The movie list is cached for 10 minutes so the picker doesn't reload it on every click. The `app.py` holds the page and one tab per feature. Each feature lives in `ui/<feature>.py` and exposes a `render()` function that the tab calls. Lastly teh `tests/test_compare.py` runs the endpoint against a temporary database, so it doesn't need the real data. Run with `python -m pytest`
 =======
 # DS3500 Movie Night
 
@@ -17,7 +13,7 @@ and the shared app layout are being developed.
 | --- | --- | --- |
 | A | Movie filters, shortlist, API response caching | Not included in this change |
 | B | SQLite storage and data loading; hidden gems | Existing database setup reused; hidden gems not included |
-| C | Movie comparison and shared Streamlit layout | Not included in this change |
+| C | Movie comparison and shared Streamlit layout | Movie comparison implemented; shared layout in progress |
 | D — Jaesung Kim | Two-viewer match API, Streamlit component, tests, documentation | Implemented here; teammate PR review pending |
 
 Full team integration and demo testing on the presentation computer remain
@@ -179,4 +175,8 @@ temporary database.
 See [D's demo notes](docs/two-viewer-demo.md) for a short demonstration and
 explanation of the feature. Develop on `feature/two-viewer-match`, open a PR,
 and have a teammate review it before merging into `main`.
+
+## C: Compare movies
+
+In this section pick  2 to 5 movies and see their average rating, number of ratings and genres side by side, plus a bar chart of their average ratings in the order you picked them. The `GET /movies/compare?ids=1&ids=2` returns each movie's title, year, rating stats and genres in the order you picked them. It joins `movies` with `movie_genres` and returns a 400 if you pick fewer than 2 or more than 5 movies, and a 404 if an id doesn't exist. `GET /movies` returns every title for the picker. The Compare movies tab in `app.py`, built in `ui/compare.py`. The movie list is cached for 10 minutes so the picker doesn't reload it on every click. The `app.py` holds the page and one tab per feature. Each feature lives in `ui/<feature>.py` and exposes a `render()` function that the tab calls. Lastly teh `tests/test_compare.py` runs the endpoint against a temporary database, so it doesn't need the real data. Run with `python -m pytest`
 >>>>>>> main
