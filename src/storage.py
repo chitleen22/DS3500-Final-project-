@@ -79,3 +79,13 @@ class MovieStorage:
     def list_genres(self):
         rows = self.run_query("SELECT DISTINCT genre FROM movie_genres ORDER BY genre")
         return [row["genre"] for row in rows]
+
+    def find_hidden_gems(self, min_rating, min_count, max_count, limit):
+        sql_statement = """
+        SELECT movie_id, title, year, num_ratings, avg_rating
+        FROM movies
+        WHERE avg_rating >= ? AND num_ratings >= ? AND num_ratings <= ?
+        ORDER BY avg_rating DESC, num_ratings DESC
+        LIMIT ?
+        """
+        return self.run_query(sql_statement, (min_rating, min_count, max_count, limit))
