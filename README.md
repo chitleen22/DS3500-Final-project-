@@ -7,8 +7,8 @@ Movie Night Finder helps people pick something to watch. Users explore the Movie
 | Member | Feature | What a user can do | Status |
 | --- | --- | --- | --- |
 | A | Filter + shortlist, caching | Pick genre, years, and min rating to see top matching movies | Not started |
-| Keanu Choe | B: Hidden gems + database | Find highly rated movies few people have rated, shown on a chart | Merged |
-| C | Compare movies, app layout | Pick movies and see their stats side by side | Not started |
+| Keanu Choe | B: Hidden gems + database | Find highly rated movies few people have rated, shown on a chart | Implemented in this PR |
+| C | Compare movies, app layout | Pick movies and see their stats side by side | Merged; shared app integration pending |
 | Jaesung Kim | D: Two-viewer match | Two people choose genres and get movies that fit both of them | Merged |
 
 ## Remaining tasks
@@ -27,7 +27,7 @@ Use Python 3.10 or newer. From the repo root:
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 mkdir -p data
 curl -L -o data/ml-latest-small.zip https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
 unzip data/ml-latest-small.zip -d data
@@ -37,6 +37,9 @@ python setup_db.py
 This builds `data/movielens.db` with `movies` and `movie_genres` tables. The data isn't in the repo because MovieLens asks that it not be redistributed, so each person downloads it. You can also download it from the [GroupLens page](https://grouplens.org/datasets/movielens/latest/) and unzip it into `data/`.
 
 ## Run
+
+B and D currently run together using the commands below. C uses a separate
+launcher; unifying these entry points is still a final integration task.
 
 From the repo root, in two terminals:
 
@@ -139,3 +142,13 @@ The feature runs inside the main app. It can also run on its own with `python -m
 They verify two-sided matching, shared genres, multi-select behavior, filters, tie-breaking, empty results, input validation, SQL parameter safety, database errors, and the Streamlit form's results and error messages. UI tests send their requests through the real FastAPI test client to the temporary database.
 
 See [D's demo notes](docs/two-viewer-demo.md) for a short demonstration and explanation of the feature.
+
+
+## C: Compare movies
+
+In this section pick  2 to 5 movies and see their average rating, number of ratings and genres side by side, plus a bar chart of their average ratings in the order you picked them. The `GET /movies/compare?ids=1&ids=2` returns each movie's title, year, rating stats and genres in the order you picked them. It joins `movies` with `movie_genres` and returns a 400 if you pick fewer than 2 or more than 5 movies, and a 404 if an id doesn't exist. `GET /movies` returns every title for the picker. The Compare movies tab in `app.py`, built in `ui/compare.py`. The movie list is cached for 10 minutes so the picker doesn't reload it on every click. The `app.py` holds the page and one tab per feature. Each feature lives in `ui/<feature>.py` and exposes a `render()` function that the tab calls. Lastly teh `tests/test_compare.py` runs the endpoint against a temporary database, so it doesn't need the real data. Run with `python -m pytest`
+
+Run C with `python -m uvicorn src.api:app --reload` and
+`python -m streamlit run app.py`. Run either API launcher at a time, since
+both default to port 8000. The A, B, and D tabs in `app.py` are currently
+placeholders; B and D work through `streamlit_app.py` as described above.
